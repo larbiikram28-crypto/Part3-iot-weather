@@ -1,7 +1,7 @@
 const express = require("express");
 const mongoose = require("mongoose");
 require("dotenv").config();
-
+const PORT = process.env.PORT || 3000;
 const Reading = require("./models/Reading");
 const fetchWeather = require("./utiles/fetchWeather");
 const readingRoutes = require("./routes/readingRoutes");
@@ -22,7 +22,7 @@ console.log("Weather reading saved");
 mongoose.connect(process.env.MONGO_URI)
     .then(() => {
         console.log("MongoDB Atlas connected");
-        app.listen(3000, () => {
+        app.listen(PORT, () => {
             console.log("Server running on http://localhost:3000");
         });
     })
