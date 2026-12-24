@@ -5,21 +5,25 @@ const fetchWeather = require("../utiles/fetchWeather");
 
 router.post("/readings", async (req, res) => {
     try {
-        const data = await fetchWeather();
+        const data = await fetchWeather(true);
         const reading = await Reading.create(data);
-        res.status(201).json(reading);
-    } catch (err) {
-    console.error("Fetch error:", {
-        message: err.message,
-        status: err.response?.status,
-        data: err.response?.data
-    });
+        res.status(201).json({
+            message: "Reading saved successfully",
+            reading
+        });
 
-    res.status(503).json({
-        message: "Weather service temporarily unavailable",
-        details: err.response?.status || err.message
-    });
-}
+    } catch (err) {
+        console.error("Fetch error:", {
+            message: err.message,
+            status: err.response?.status,
+            data: err.response?.data
+        });
+
+        res.status(503).json({
+            message: "Weather service temporarily unavailable",
+            details: err.message
+        });
+    }
 });
 
 router.get("/readings/current", async (req, res) => {
