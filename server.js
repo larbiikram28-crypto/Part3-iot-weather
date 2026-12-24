@@ -10,23 +10,28 @@ const app = express();
 
 app.use(express.json());
 app.use(express.static("public"));
-
 app.use("/api", readingRoutes);
 
 async function fetchAndStore() {
-const data = await fetchWeather();
-await Reading.create(data);
-console.log("Weather reading saved");
+    try {
+        const data = await fetchWeather();
+        await Reading.create(data);
+        console.log("Weather reading saved");
+    } catch (err) {
+        console.log("Weather error:", err.message);
+    }
 }
+
+app.listen(PORT, "0.0.0.0", () => {
+    console.log(`Server running on port ${PORT}`);
+});
 
 mongoose.connect(process.env.MONGO_URI)
     .then(() => {
         console.log("MongoDB Atlas connected");
-        app.listen(PORT, '0.0.0.0',() => {
-            console.log(`Server running on port ${PORT}`);
-        });
+        fetchAndStore();
+        setInterval(fetchAndStore, 60 * 60 * 1000);
     })
     .catch(err => {
         console.log("MongoDB error:", err.message);
     });
-setInterval(fetchAndStore, 60 * 60 * 1000);
