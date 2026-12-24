@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Weather Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Weather</h1>
+
+    <button onclick="fetchWeather()">Fetch Now</button>
+    <button onclick="loadReadings()">Refresh</button>
+    <button onclick="deleteReadings()">Delete All</button>
+
+    <h2>Weather Readings</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Temperature</th>
+                <th>Humidity</th>
+                <th>Timestamp</th>
+            </tr>
+        </thead>
+        <tbody id="readings"></tbody>
+    </table>
+
+    <script src="script.js"></script>
+</body>
+</html>
