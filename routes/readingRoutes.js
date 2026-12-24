@@ -1,13 +1,14 @@
-const express=require('express')
-const router =express.Router();
-const Reading=require("../models/Reading")
-const fetchWeather = require("../utiles/fetchWeather")
+
+const express = require("express");
+const router = express.Router();
+const Reading = require("../models/Reading");
+const fetchWeather = require("../utiles/fetchWeather");
 
 router.post("/readings", async (req, res) => {
     try {
         const data = await fetchWeather();
         const reading = await Reading.create(data);
-        res.json(reading);
+        res.status(201).json(reading);
     } catch (err) {
         console.error("Fetch error:", err.message);
         res.status(503).json({
@@ -17,28 +18,44 @@ router.post("/readings", async (req, res) => {
 });
 
 router.get("/readings/current", async (req, res) => {
-const reading = await Reading.findOne().sort({ timestamp: -1 });
-res.json(reading);
+    try {
+        const reading = await Reading.findOne().sort({ timestamp: -1 });
+        res.json(reading);
+    } catch (err) {
+        res.status(500).json({ message: err.message });
+    }
 });
 
 router.get("/readings/last24", async (req, res) => {
-const date = new Date(Date.now() - 24 * 60 * 60 * 1000);
+    try {
+        const date = new Date(Date.now() - 24 * 60 * 60 * 1000);
 
-const readings = await Reading.find({
-    timestamp: { $gte: date }
-});
+        const readings = await Reading.find({
+            timestamp: { $gte: date }
+        }).sort({ timestamp: -1 });
 
-res.json(readings)
+        res.json(readings);
+    } catch (err) {
+        res.status(500).json({ message: err.message });
+    }
 });
 
 router.get("/readings", async (req, res) => {
-const readings = await Reading.find();
-res.json(readings);
+    try {
+        const readings = await Reading.find().sort({ timestamp: -1 });
+        res.json(readings);
+    } catch (err) {
+        res.status(500).json({ message: err.message });
+    }
 });
 
 router.delete("/readings", async (req, res) => {
+    try {
         await Reading.deleteMany({});
         res.json({ message: "All readings deleted" });
-    } );
+    } catch (err) {
+        res.status(500).json({ message: err.message });
+    }
+});
 
 module.exports = router;
