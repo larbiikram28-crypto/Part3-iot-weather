@@ -2,30 +2,41 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Weather Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IoT Weather Monitoring</title>
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
 
-    <h1>Weather</h1>
+    <h1>IoT Weather Monitoring</h1>
 
-    <button onclick="fetchWeather()">Fetch Now</button>
-    <button onclick="loadReadings()">Refresh</button>
-    <button onclick="deleteReadings()">Delete All</button>
+    <section>
+        <h2>Current Weather</h2>
 
-    <h2>Weather Readings</h2>
+        <p>Temperature: <span id="temperature">-- °C</span></p>
+        <p>Humidity: <span id="humidity">-- %</span></p>
+    </section>
+
+    <section>
+        <button id="fetchBtn" onclick="fetchWeather()">Fetch Now</button>
+        <button onclick="loadReadings()">Refresh</button>
+        <button onclick="deleteReadings()">Delete All</button>
+    </section>
+
+    <h2>Weather Readings - Last 24 Hours</h2>
 
     <table>
         <thead>
             <tr>
-                <th>Temperature</th>
-                <th>Humidity</th>
+                <th>Temperature (°C)</th>
+                <th>Humidity (%)</th>
                 <th>Timestamp</th>
             </tr>
         </thead>
+
         <tbody id="readings"></tbody>
     </table>
 
-    <script src="script.js"></script>
 </body>
 </html>
