@@ -22,8 +22,8 @@ console.log("Weather reading saved");
 mongoose.connect(process.env.MONGO_URI)
     .then(() => {
         console.log("MongoDB Atlas connected");
-        app.listen(PORT, () => {
-            console.log("Server running on http://localhost:3000");
+        app.listen(PORT, '0.0.0.0',() => {
+            console.log(`Server running on port ${PORT}`);
         });
     })
     .catch(err => {
