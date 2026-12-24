@@ -9,11 +9,17 @@ router.post("/readings", async (req, res) => {
         const reading = await Reading.create(data);
         res.status(201).json(reading);
     } catch (err) {
-        console.error("Fetch error:", err.message);
-        res.status(503).json({
-            message: "Weather service temporarily unavailable"
-        });
-    }
+    console.error("Fetch error:", {
+        message: err.message,
+        status: err.response?.status,
+        data: err.response?.data
+    });
+
+    res.status(503).json({
+        message: "Weather service temporarily unavailable",
+        details: err.response?.status || err.message
+    });
+}
 });
 
 router.get("/readings/current", async (req, res) => {
