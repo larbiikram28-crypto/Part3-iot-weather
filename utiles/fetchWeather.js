@@ -1,13 +1,16 @@
 const axios = require("axios");
-
 let cachedData = null;
 let lastFetch = 0;
 let pendingRequest = null;
 
-async function fetchWeather() {
+async function fetchWeather(forceRefresh = false) {
     const now = Date.now();
 
-    if (cachedData && now - lastFetch < 15 * 60 * 1000) {
+    if (
+        !forceRefresh &&
+        cachedData &&
+        now - lastFetch < 15 * 60 * 1000
+    ) {
         return cachedData;
     }
 
@@ -41,11 +44,12 @@ async function fetchWeather() {
             return data;
 
         } catch (err) {
-            if (err.response && err.response.status === 429 && cachedData) {
+            if (err.response?.status === 429 && cachedData) {
                 return cachedData;
             }
 
             throw err;
+
         } finally {
             pendingRequest = null;
         }
