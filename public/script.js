@@ -2,27 +2,37 @@ async function fetchWeather() {
     const button = document.getElementById("fetchBtn");
 
     try {
-        if (button) button.disabled = true;
+        button.disabled = true;
+        button.textContent = "Loading...";
 
         const response = await fetch("/api/readings", {
             method: "POST"
         });
 
+        const result = await response.json();
+
         if (!response.ok) {
-            throw new Error("Failed to fetch weather data");
+            throw new Error(result.details || result.message);
         }
 
         await loadReadings();
         await loadCurrent();
 
+        alert("Weather reading saved successfully!");
+
     } catch (err) {
-        console.error(err);
-        alert("Error fetching weather data. Please try again.");
+        console.error("Fetch error:", err.message);
+
+        alert(
+            "Weather service is temporarily unavailable. " +
+            "Please try again later."
+        );
+
     } finally {
-        if (button) button.disabled = false;
+        button.disabled = false;
+        button.textContent = "Fetch Now";
     }
 }
-
 async function loadReadings() {
     try {
         const response = await fetch("/api/readings/last24");
